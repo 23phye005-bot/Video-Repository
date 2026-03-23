@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>PhysicsVault</title>
+<link rel="stylesheet" href="style.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&family=Exo+2:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="orb orb-a"></div>
+<div class="orb orb-b"></div>
+
+<!-- ════ LOGIN PAGE ════ -->
+<section id="pg-login" class="page active">
+  <div class="login-left">
+    <div class="logo">
+      <div class="logo-icon">&#9883;</div>
+      <span class="logo-name">PhysicsVault</span>
+    </div>
+    <h1 class="hero-hl">Explore<br/><em>The Laws</em><br/>of Motion.</h1>
+    <p class="hero-sub">Your private physics lecture vault — stream experiments, lectures and simulations across every device.</p>
+    <div class="chips">
+      <span class="chip">&#9883; Quantum Lectures</span>
+      <span class="chip">&#127754; Wave Mechanics</span>
+      <span class="chip">&#128301; Astrophysics</span>
+      <span class="chip">&#9889; Electrodynamics</span>
+    </div>
+  </div>
+
+  <div class="login-right">
+    <div class="card">
+      <p class="card-title">Sign In</p>
+      <p class="card-sub">Choose your role to continue</p>
+
+      <div class="role-tabs" id="role-tabs">
+        <button class="role-tab active" data-role="user" type="button">User</button>
+        <button class="role-tab" data-role="admin" type="button">Admin</button>
+      </div>
+
+      <div class="fg">
+        <label>Email Address</label>
+        <div class="iw">
+          <span class="iico">&#9993;</span>
+          <input type="email" id="inp-email" placeholder="enter your email" autocomplete="off"/>
+        </div>
+      </div>
+
+      <div class="fg">
+        <label>Password</label>
+        <div class="iw">
+          <span class="iico">&#128273;</span>
+          <input type="password" id="inp-pass" placeholder="enter your password" autocomplete="off"/>
+          <button class="tpbtn" id="tp-btn" type="button">&#128065;</button>
+        </div>
+      </div>
+
+      <p class="err" id="err-msg"></p>
+      <button class="btn-primary" id="btn-signin" type="button">Sign In</button>
+
+      <div class="demo-creds">
+        <p class="creds-lbl">Login Credentials</p>
+        <div class="creds-grid">
+
+          <div class="cred-box">
+            <span class="cred-role user-role">&#128100; User</span>
+            <span class="cred-email">user@physicsvault.edu</span>
+            <span class="cred-pw">Password: user123</span>
+            <button class="btn-fill user-fill" type="button" onclick="fillCreds('user')">&#9889; Use This</button>
+          </div>
+
+          <div class="cred-box">
+            <span class="cred-role admin-role">&#128737; Admin</span>
+            <span class="cred-email">admin@physicsvault.edu</span>
+            <span class="cred-pw">Password: admin123</span>
+            <button class="btn-fill admin-fill" type="button" onclick="fillCreds('admin')">&#9889; Use This</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ USER PAGE ════ -->
+<section id="pg-user" class="page">
+  <nav class="navbar">
+    <div class="nav-logo">&#9883; PhysicsVault</div>
+    <div class="nav-r">
+      <span class="badge user-badge">&#128100; Viewer</span>
+      <span class="nav-email" id="user-email-disp"></span>
+      <button class="btn-logout" type="button" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+  <div class="pg-content">
+    <div class="pg-header">
+      <h2>Browse Videos</h2>
+      <p id="user-count"></p>
+    </div>
+    <div class="vgrid" id="user-grid"></div>
+    <div class="empty" id="user-empty" style="display:none">
+      <div class="empty-ico">&#127902;</div>
+      <h3>No videos yet</h3>
+      <p>Admin has not uploaded anything yet. Check back soon!</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════ ADMIN PAGE ════ -->
+<section id="pg-admin" class="page">
+  <nav class="navbar admin-nav">
+    <div class="nav-logo">&#9883; PhysicsVault</div>
+    <div class="nav-r">
+      <span class="badge admin-badge">&#128737; Admin</span>
+      <span class="nav-email" id="admin-email-disp"></span>
+      <button class="btn-logout" type="button" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+  <div class="pg-content admin-layout">
+
+    <aside class="sidebar">
+      <h3 class="sidebar-title">Upload New Video</h3>
+
+      <div class="dropzone" id="dropzone">
+        <input type="file" id="file-input" accept="video/*" hidden/>
+        <div class="dz-inner" id="dz-inner">
+          <div class="dz-icon">&#11014;</div>
+          <p class="dz-text">Drop video here<br/><span>or click to browse</span></p>
+        </div>
+        <div class="dz-prev" id="dz-prev">
+          <video id="prev-vid" muted preload="metadata"></video>
+          <span class="dz-fname" id="dz-fname"></span>
+          <button class="btn-clear" type="button" id="btn-clear">&#10005; Remove</button>
+        </div>
+      </div>
+
+      <div class="prog-wrap" id="prog-wrap">
+        <div class="prog-bg"><div class="prog-fill" id="prog-fill"></div></div>
+        <span class="prog-pct" id="prog-pct">0%</span>
+      </div>
+
+      <div class="fg">
+        <label>Title <span style="color:#ff4560">*</span></label>
+        <input type="text" id="inp-title" placeholder="Enter video title..."/>
+      </div>
+      <div class="fg">
+        <label>Description</label>
+        <textarea id="inp-desc" placeholder="Optional description..." rows="3"></textarea>
+      </div>
+
+      <button class="btn-primary" id="btn-upload" type="button">&#11014; Upload Video</button>
+      <p class="ul-status" id="ul-status"></p>
+    </aside>
+
+    <main>
+      <div class="manage-hdr">
+        <h2>Manage Videos</h2>
+        <span class="count-badge" id="admin-count">0 videos</span>
+      </div>
+      <div class="alist" id="admin-list"></div>
+      <div class="empty" id="admin-empty" style="display:none">
+        <div class="empty-ico">&#128205;</div>
+        <h3>Nothing uploaded yet</h3>
+        <p>Use the panel on the left to upload your first video.</p>
+      </div>
+    </main>
+
+  </div>
+</section>
+
+<!-- ════ VIDEO MODAL ════ -->
+<div class="modal-ov" id="modal">
+  <div class="modal-box">
+    <button class="modal-close" type="button" onclick="closeModal()">&#10005;</button>
+    <video id="modal-vid" controls></video>
+    <div class="modal-meta">
+      <h3 id="modal-title"></h3>
+      <p id="modal-desc"></p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
